@@ -1,0 +1,6 @@
+{
+  "name": "LINGORA",
+  "description": "LINGORA — Learn. Speak. Rise. Cloud-connected CEFR English learning platform with interactive practice, AI English tutor, Pro subscriptions, and Owner Admin studio.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

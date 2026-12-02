@@ -1,0 +1,235 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated learner or owner profile with CEFR progress, streak, theme, and subscription state.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "photoURL": { "type": "string", "maxLength": 1024 },
+        "role": { "type": "string", "enum": ["student", "admin"] },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "placementScore": { "type": "number" },
+        "xp": { "type": "number" },
+        "streakDays": { "type": "number" },
+        "longestStreak": { "type": "number" },
+        "lastActiveDate": { "type": "string", "maxLength": 32 },
+        "dailyGoalMinutes": { "type": "number" },
+        "weeklyGoalLessons": { "type": "number" },
+        "notificationsEnabled": { "type": "boolean" },
+        "preferredTheme": { "type": "string", "enum": ["light", "dark"] },
+        "membershipTier": { "type": "string", "enum": ["free", "pro"] },
+        "subscriptionCycle": { "type": "string", "enum": ["none", "monthly", "annual"] },
+        "subscriptionStatus": { "type": "string", "enum": ["none", "trialing", "active", "cancelled"] },
+        "trialEndsAt": { "type": "string", "maxLength": 64 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "role", "cefrLevel", "xp", "streakDays", "membershipTier", "createdAt", "updatedAt"]
+    },
+    "AdminRegistry": {
+      "title": "AdminRegistry",
+      "description": "Explicit registry of platform administrator UIDs.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 256 },
+        "grantedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "grantedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Structured CEFR English course created by the platform owner.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isPro": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "priceUsd": { "type": "number" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "description", "cefrLevel", "category", "isPro", "isPublished", "authorId", "createdAt", "updatedAt"]
+    },
+    "Lesson": {
+      "title": "Lesson",
+      "description": "Cloud-published lesson containing grammar notes, reading, media URLs, vocabulary, and quiz/exam items.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 180 },
+        "summary": { "type": "string", "minLength": 2, "maxLength": 1000 },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "category": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "isPro": { "type": "boolean" },
+        "isPublished": { "type": "boolean" },
+        "isExam": { "type": "boolean" },
+        "passingScore": { "type": "number" },
+        "scheduledAt": { "type": "string", "maxLength": 64 },
+        "durationMinutes": { "type": "number" },
+        "grammarExplanation": { "type": "string", "maxLength": 6000 },
+        "readingPassage": { "type": "string", "maxLength": 6000 },
+        "audioUrl": { "type": "string", "maxLength": 1024 },
+        "videoUrl": { "type": "string", "maxLength": 1024 },
+        "pdfUrl": { "type": "string", "maxLength": 1024 },
+        "imageUrl": { "type": "string", "maxLength": 1024 },
+        "vocabulary": { "type": "array" },
+        "quizQuestions": { "type": "array" },
+        "authorId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "courseId", "title", "summary", "cefrLevel", "category", "isPro", "isPublished", "isExam", "durationMinutes", "authorId", "createdAt", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "UserProgress",
+      "description": "Per-lesson completion, score, and study time tracked per user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "lessonId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "courseId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "completed": { "type": "boolean" },
+        "score": { "type": "number" },
+        "attempts": { "type": "number" },
+        "timeSpentMinutes": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "lessonId", "courseId", "completed", "score", "attempts", "updatedAt"]
+    },
+    "VocabNote": {
+      "title": "VocabNote",
+      "description": "Personal vocabulary notebook word saved by the learner.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "word": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "phonetic": { "type": "string", "maxLength": 100 },
+        "partOfSpeech": { "type": "string", "maxLength": 40 },
+        "definition": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "example": { "type": "string", "maxLength": 500 },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "mastered": { "type": "boolean" },
+        "reviewCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "word", "definition", "cefrLevel", "mastered", "reviewCount", "createdAt", "updatedAt"]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Logged learner error for targeted revision in the Mistake Tracker.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "source": { "type": "string", "enum": ["quiz", "sentence_builder", "grammar", "speaking", "listening"] },
+        "prompt": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "userAnswer": { "type": "string", "maxLength": 400 },
+        "correctAnswer": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "explanation": { "type": "string", "maxLength": 800 },
+        "resolved": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "source", "prompt", "correctAnswer", "resolved", "createdAt", "updatedAt"]
+    },
+    "Certificate": {
+      "title": "Certificate",
+      "description": "Issued CEFR completion certificate after satisfying assessment criteria.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "recipientName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "cefrLevel": { "type": "string", "enum": ["A1", "A2", "B1", "B2", "C1", "C2"] },
+        "courseTitle": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "score": { "type": "number" },
+        "verificationCode": { "type": "string", "minLength": 6, "maxLength": 64 },
+        "paidStatus": { "type": "string", "enum": ["included_pro", "paid", "pending"] },
+        "issuedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "recipientName", "cefrLevel", "courseTitle", "score", "verificationCode", "paidStatus", "issuedAt"]
+    },
+    "SubscriptionRecord": {
+      "title": "SubscriptionRecord",
+      "description": "User subscription billing record.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "plan": { "type": "string", "enum": ["monthly", "annual"] },
+        "status": { "type": "string", "enum": ["trialing", "active", "cancelled"] },
+        "priceUsd": { "type": "number" },
+        "providerRef": { "type": "string", "maxLength": 128 },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "plan", "status", "priceUsd", "startedAt", "updatedAt"]
+    },
+    "PlatformSettings": {
+      "title": "PlatformSettings",
+      "description": "Owner-controlled subscription pricing, certificate fees, and platform config.",
+      "type": "object",
+      "properties": {
+        "monthlyProPriceUsd": { "type": "number" },
+        "annualProPriceUsd": { "type": "number" },
+        "certificatePriceUsd": { "type": "number" },
+        "trialDays": { "type": "number" },
+        "featuredAnnouncement": { "type": "string", "maxLength": 300 },
+        "updatedBy": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["monthlyProPriceUsd", "annualProPriceUsd", "certificatePriceUsd", "trialDays", "updatedBy", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private learner profile & progress summary, isolated to owner or admin."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminRegistry" },
+      "description": "Admin role registry."
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Published and draft CEFR courses managed by Owner Admin."
+    },
+    "/lessons/{lessonId}": {
+      "schema": { "$ref": "#/entities/Lesson" },
+      "description": "Lessons and exams managed by Owner Admin."
+    },
+    "/users/{userId}/progress/{lessonId}": {
+      "schema": { "$ref": "#/entities/UserProgress" },
+      "description": "Per-lesson completion and score tracking."
+    },
+    "/users/{userId}/vocabulary/{wordId}": {
+      "schema": { "$ref": "#/entities/VocabNote" },
+      "description": "Personal Vocabulary Notebook entries."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeEntry" },
+      "description": "Mistake Tracker records for targeted revision."
+    },
+    "/users/{userId}/certificates/{certId}": {
+      "schema": { "$ref": "#/entities/Certificate" },
+      "description": "Earned CEFR assessment certificates."
+    },
+    "/users/{userId}/subscriptions/{subId}": {
+      "schema": { "$ref": "#/entities/SubscriptionRecord" },
+      "description": "Subscription history and active billing status."
+    },
+    "/platform/{settingId}": {
+      "schema": { "$ref": "#/entities/PlatformSettings" },
+      "description": "Platform pricing and owner settings."
+    }
+  }
+}

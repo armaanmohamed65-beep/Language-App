@@ -1,0 +1,16 @@
+{
+  "name": "LINGORA — Learn. Speak. Rise.",
+  "short_name": "LINGORA",
+  "description": "Original CEFR English learning platform for A1 to C2 mastery.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101E32",
+  "theme_color": "#101E32",
+  "icons": [
+    {
+      "src": "/lingora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
